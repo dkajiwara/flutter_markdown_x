@@ -39,7 +39,7 @@ dependencies:
   flutter_math_fork: 0.7.4
   mermaid_flutter: 0.3.2
   material_ui: ^1.11.1
-  cupertino_ui: ^1.1.7
+  cupertino_ui: ^1.1.8
   mermaid_core: ^0.3.2
   video_player: ^2.14.1
   pdfrx: ^3.0.3
