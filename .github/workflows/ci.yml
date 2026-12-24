@@ -96,10 +96,14 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y libclang-dev
       - run: ls /usr/lib/llvm-*/lib/libclang.so
       - uses: actions/cache@v6.1.0
+        id: cbindgen-cache
         with:
           path: ~/.cargo/bin/cbindgen
           key: cbindgen-${{ env.CBINDGEN_VERSION }}-${{ runner.os }}
-      - run: cargo install cbindgen --locked --version "$CBINDGEN_VERSION"
+      # The cache holds only the binary, not cargo's install metadata, so `cargo install` would
+      # fail with "binary already exists" on a cache hit. The version is part of the cache key.
+      - if: steps.cbindgen-cache.outputs.cache-hit != 'true'
+        run: cargo install cbindgen --locked --version "$CBINDGEN_VERSION"
       - run: flutter pub get
       # Regenerate the header and bindings, and fail if they differ from the committed ones.
       # The output is derived from the header text (not the platform), so the libclang version
