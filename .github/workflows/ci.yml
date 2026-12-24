@@ -74,7 +74,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           channel: stable
           cache: true
@@ -87,7 +87,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           channel: stable
           cache: true
@@ -96,10 +96,14 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y libclang-dev
       - run: ls /usr/lib/llvm-*/lib/libclang.so
       - uses: actions/cache@v6.1.0
+        id: cbindgen-cache
         with:
           path: ~/.cargo/bin/cbindgen
           key: cbindgen-${{ env.CBINDGEN_VERSION }}-${{ runner.os }}
-      - run: cargo install cbindgen --locked --version "$CBINDGEN_VERSION"
+      # The cache holds only the binary, not cargo's install metadata, so `cargo install` would
+      # fail with "binary already exists" on a cache hit. The version is part of the cache key.
+      - if: steps.cbindgen-cache.outputs.cache-hit != 'true'
+        run: cargo install cbindgen --locked --version "$CBINDGEN_VERSION"
       - run: flutter pub get
       # Regenerate the header and bindings, and fail if they differ from the committed ones.
       # The output is derived from the header text (not the platform), so the libclang version
@@ -115,7 +119,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           channel: stable
           flutter-version: ${{ env.FLUTTER_MIN_VERSION }}
@@ -134,7 +138,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           channel: stable
           cache: true
@@ -150,7 +154,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           channel: stable
           cache: true
@@ -166,7 +170,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           channel: stable
           cache: true
@@ -181,7 +185,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           channel: stable
           cache: true
@@ -201,7 +205,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           channel: stable
           cache: true
@@ -221,11 +225,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 22
       - run: node tool/check_wasm.mjs
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           channel: stable
           cache: true
@@ -245,7 +249,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           channel: stable
           cache: true
@@ -266,7 +270,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: subosito/flutter-action@v2.23.0
+      - uses: subosito/flutter-action@v2.24.0
         with:
           channel: stable
           cache: true
